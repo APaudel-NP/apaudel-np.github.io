@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How do QR payments to merchants actually work? — Aaditya Paudel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0b1116;
+      color: #d6dde6;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
+  <!-- Sticky Site Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b1116]/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-lg font-bold tracking-tight text-white">
+        Aaditya Paudel<span class="text-emerald-400">.</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-[#9aa5b1]">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="index.html#about" class="hover:text-white transition-colors">About</a>
+        <a href="writing.html" class="text-sky-400 font-medium">Writing</a>
+        <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle theme"
+          class="w-9 h-9 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-amber-300 hover:bg-white/10 transition-colors"
+        >
+          &#9728;
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <!-- Breadcrumb -->
+    <div class="mb-6">
+      <a href="writing.html" class="text-sm text-sky-400 hover:underline">
+        &larr; Back to Writing
+      </a>
+    </div>
+
+    <!-- Meta Row -->
+    <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-[#9aa5b1] mb-4">
+      <span class="px-2.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
+        published
+      </span>
+      <span>&bull;</span>
+      <span>27 Dec 2026</span>
+      <span>&bull;</span>
+      <span>FinTech &amp; Systems Analysis</span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
+      How do QR payments to merchants actually work?
+    </h1>
+
+    <!-- Article Body -->
+    <article class="space-y-6 leading-relaxed text-[16px] text-[#cfd8e3]">
+      <p>
+        Before we begin decoding this complicated system, we must first understand what a QR code is.
+        The QR in QR Code stands for 'Quick Response'. A QR code, or a quick-response code, is a
+        two-dimensional (2D) barcode that contains text string encodings which are visually shown in a
+        black-and-white grid.
+      </p>
+
+      <p>
+        The QR codes that you see in local shops, restaurants, and inside supermarkets mainly consist
+        of the merchant's ID, their bank/wallet code, currency (e.g., <code class="font-mono text-sm bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-white">524</code> for NPR),
+        merchant name/city, and a CRC checksum, which is a tiny math check at the end so your camera
+        doesn't misread a scratched code and send money to the wrong account. Among merchants, there
+        are two types of QR codes: static and dynamic QR codes.
+      </p>
+
+      <p>
+        A <strong class="text-white">static QR code</strong>, like those you see in front of a local grocery shop
+        or restaurant, only contains the merchant's information, not the price of commodities purchased.
+        Hence, with a static QR, you have to type the amount yourself. On the other hand, a
+        <strong class="text-white">dynamic QR code</strong>, integrated with a POS (point of sale) app, bakes the
+        exact transaction amount and the unique order ID into the QR code, so the amount of the transaction
+        is automatically entered and locked in the payment terminal. This prevents accidental or intentional
+        wrong figures, and also allows the merchant to immediately mark the invoice as paid.
+      </p>
+
+      <!-- Amber Callout Matching Case Study Box -->
+      <div class="my-8 rounded-lg border border-amber-500/30 bg-amber-950/20 px-5 py-4 font-mono">
+        <p class="text-xs uppercase tracking-wider text-amber-400 mb-1">
+          Transaction Flow Snapshot: Merchant QR
+        </p>
+        <p class="text-sm text-[#e6edf3]">
+          Scan &amp; Confirm &rarr; Balance &amp; Limit Check &rarr; Payment Switch &rarr; Acquirer Validation &rarr; Batch Settlement
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-white pt-4">
+        How does a payment actually go through?
+      </h2>
+
+      <p>
+        Let us look at it from the beginning of the transaction process:
+      </p>
+
+      <p>
+        Let's assume you are at a supermarket and you bought some groceries that came out to Rs. 1,270.
+        When you go to pay, you open your e-wallet app (like eSewa or Khalti) or bank app (like MoBank or
+        NIMB Smart), ask for a QR code, and scan it. You either type in the amount (if it is a static QR)
+        or the POS app does it for you (if it is a dynamic QR). Then, you click 'Proceed', enter your PIN
+        or use your biometrics, and click 'Confirm Payment'.
+      </p>
+
+      <p>
+        When you click confirm payment, your e-wallet or bank app will look and see if there are sufficient
+        funds to complete the transaction and whether your daily transaction limit is reached. If all is set,
+        your app sends the request to the <strong class="text-white">payment switch</strong> (which is a
+        payment-processing infrastructure), and it communicates an encrypted message to the bank stating
+        <em>"User X wants to send Rs. 1,270 to Merchant Y."</em> Then, the merchant's bank will check the
+        validity of the merchant's bank account, and whether it is active or not. If the account is valid and
+        active, they pass on a "Success" signal using a unique reference ID.
+      </p>
+
+      <p>
+        Only after that confirmation comes back does a notification pop up on the merchant's device stating
+        <code class="font-mono text-sm bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-white">"Rs. 1,270 received in [payment switch]"</code>.
+        Do not be fooled, the money has not been exchanged yet. That notification is just the final
+        confirmation of the authorization. This unique reference ID is also the thing that prevents the app
+        from accidentally double paying. Let's say your mobile data drops right as you hit Pay and your app
+        retries the request. The payment switch sees the exact same unique transaction ID and says
+        <em>"Payment already processed.. Don't charge twice."</em>
+      </p>
+
+      <h2 class="text-2xl font-bold text-white pt-4">
+        Authorization vs. Settlement
+      </h2>
+
+      <p>
+        Here is the thing though, the banks do not exchange cash or equivalent each time you pay for groceries.
+        That would be too much of a hassle, and a logistical nightmare. Instead, by the time they give the
+        success signal, the two banks have just agreed that the transaction itself is valid and update the
+        balances, because if the bank doesn't, you can't walk out of the store with groceries because the
+        shopkeeper cannot see that the money has arrived.
+      </p>
+
+      <p>
+        The banks just agree to update balances at the moment. The main exchange of money between banks
+        happens during scheduled cut-off times, usually end-of-day when the banks calculate the net amount
+        owed to the other bank, and settle it through the central bank's clearing house facility. Scheduled
+        cut-off time doesn't mean the app stops working, though. It just means that time when the app is
+        handling data exchange and ledger updates in the backend.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white pt-4">
+        Trust, Fraud, and QR Swapping
+      </h2>
+
+      <p>
+        But wait! Isn't there risk of money being sent to the wrong account or risk of data theft?
+        Yes, but not in the way people think. At a software level, sensitive account numbers and PINs are
+        encrypted in transit and never actually shown to the merchant. It just shows your name and the paid
+        amount. Money is also sent only to the QR code scanned. The main way fraud or theft happens is
+        through <strong class="text-white">QR swapping</strong>. This means that if a scammer swaps a
+        merchant's static QR with their own QR sticker, there is a risk of money theft by sending funds to
+        the wrong account. Hence, reading the merchant name on the QR code stand as well as in the payment
+        portal is what can save you from potential threat.
+      </p>
+
+      <hr class="border-white/10 my-8" />
+
+      <p class="text-[#b8c4d0]">
+        As a +2 Management student in Kathmandu studying Computer Science, exploring how QR payment rails
+        connect apps, switches, and bank ledgers made me look closer at how everyday financial
+        infrastructure stays reliable under load.
+      </p>
+
+      <!-- References & Further Reading (Flat List Style) -->
+      <div class="pt-2">
+        <h3 class="text-sm font-semibold text-white mb-2">References &amp; Further Reading:</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-sky-400">
+          <li>
+            <a href="https://www.emvco.com/emv-technologies/qr-codes/" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              QR code standards and encoding: EMVCo QR Codes Specification Overview
+            </a>
+          </li>
+          <li>
+            <a href="https://www.emvco.com/processes/merchant-presented-qr-codes/" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Merchant-presented QR payment workflows: EMVCo Merchant-Presented QR Codes Process
+            </a>
+          </li>
+          <li>
+            <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/financial-infrastructure/infrastructure/retail-payment-initiatives/Common_QR_Code_Specification.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Static vs. dynamic QR data structure: HKMA Common QR Code Specification PDF
+            </a>
+          </li>
+          <li>
+            <a href="https://nchl.com.np/nepalpay-qr/" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              NepalQR interoperability and clearing: Nepal Clearing House NEPALPAY QR Overview
+            </a>
+          </li>
+          <li>
+            <a href="https://doc.connectips.com/docs/NepalPAY-QR/NEPALPAY%20API%20Specification/introduction" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              QR validation and switch routing APIs: NCHL NEPALPAY QR API Specification
+            </a>
+          </li>
+          <li>
+            <a href="https://fonepay.com/content/settlement-options-multi-session-settlement" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Daily batch settlement schedules: Fonepay Multi-Session Settlement
+            </a>
+          </li>
+          <li>
+            <a href="https://fonepay.com/content/settlement-options-request-withdrawal" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              On-request and midnight auto-sweep settlement: Fonepay On-Request Withdrawal Settlement
+            </a>
+          </li>
+          <li>
+            <a href="https://paybridgenp.com/blog/fonepay-settlement-options-nepal" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Comparison of Nepal merchant settlement options: PayBridgeNP Fonepay Settlement Guide
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- LinkedIn CTA Box -->
+      <div class="mt-10 rounded-lg border border-sky-500/20 bg-sky-950/20 px-6 py-4 text-center text-sm text-[#cfd8e3]">
+        Like this written piece? You can support it further by leaving an impression on
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">LinkedIn</a>.
+      </div>
+    </article>
+  </main>
+
+  <!-- Centered Footer -->
+  <footer class="border-t border-white/10 mt-16 py-8 text-center text-xs text-[#8b949e]">
+    &copy; 2026 Aaditya Paudel.
+  </footer>
+</body>
+</html>
