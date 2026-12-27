@@ -6,9 +6,47 @@
   <title>How do QR payments to merchants actually work? — Aaditya Paudel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      color-scheme: dark;
+    }
     body {
       background-color: #0b1116;
       color: #d6dde6;
+    }
+    html.light body {
+      background-color: #f6f8fa;
+      color: #1f2328;
+    }
+    html.light header {
+      background-color: rgba(246, 248, 250, 0.92);
+      border-color: rgba(31, 35, 40, 0.12);
+    }
+    html.light header a,
+    html.light h1,
+    html.light h2,
+    html.light h3,
+    html.light strong {
+      color: #1f2328;
+    }
+    html.light nav a {
+      color: #57606a;
+    }
+    html.light article p {
+      color: #32383f;
+    }
+    html.light code {
+      background-color: rgba(31, 35, 40, 0.06);
+      border-color: rgba(31, 35, 40, 0.15);
+      color: #1f2328;
+    }
+    html.light footer {
+      border-color: rgba(31, 35, 40, 0.12);
+      color: #57606a;
+    }
+    html.light [data-theme-toggle] {
+      border-color: rgba(31, 35, 40, 0.15);
+      background-color: rgba(31, 35, 40, 0.05);
+      color: #1f2328;
     }
   </style>
 </head>
@@ -30,7 +68,13 @@
           aria-label="Toggle theme"
           class="w-9 h-9 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-amber-300 hover:bg-white/10 transition-colors"
         >
-          &#9728;
+          <svg data-sun-icon class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg data-moon-icon class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
       </nav>
     </div>
@@ -235,5 +279,34 @@
   <footer class="border-t border-white/10 mt-16 py-8 text-center text-xs text-[#8b949e]">
     &copy; 2026 Aaditya Paudel.
   </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.querySelector('[data-theme-toggle]');
+      const sun = document.querySelector('[data-sun-icon]');
+      const moon = document.querySelector('[data-moon-icon]');
+      const storageKey = 'theme';
+
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        root.classList.toggle('light', isLight);
+        root.classList.toggle('dark', !isLight);
+        if (sun && moon) {
+          sun.classList.toggle('hidden', isLight);
+          moon.classList.toggle('hidden', !isLight);
+        }
+      }
+
+      const saved = localStorage.getItem(storageKey);
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+
+      btn?.addEventListener('click', () => {
+        const next = root.classList.contains('light') ? 'dark' : 'light';
+        localStorage.setItem(storageKey, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>
