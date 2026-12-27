@@ -8,76 +8,103 @@
   <style>
     :root {
       color-scheme: dark;
+      --bg-page: #0b1116;
+      --bg-header: rgba(11, 17, 22, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #ffffff;
+      --text-body: #cfd8e3;
+      --text-muted: #9aa5b1;
+      --bg-chip: rgba(255, 255, 255, 0.05);
+      --bg-callout-amber: rgba(69, 26, 3, 0.35);
+      --border-callout-amber: rgba(245, 158, 11, 0.35);
+      --bg-cta: rgba(8, 47, 73, 0.35);
+      --border-cta: rgba(56, 189, 248, 0.3);
+      --text-cta: #e6edf3;
     }
+
     html:not(.dark) {
       color-scheme: light;
+      --bg-page: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-muted: #475569;
+      --bg-chip: rgba(15, 23, 42, 0.05);
+      --bg-callout-amber: #fffbeb;
+      --border-callout-amber: #fde68a;
+      --bg-cta: #f0f9ff;
+      --border-cta: #bae6fd;
+      --text-cta: #0f172a;
     }
+
     body {
-      background-color: #0b1116;
-      color: #d6dde6;
+      background-color: var(--bg-page);
+      color: var(--text-body);
     }
-    html:not(.dark) body {
-      background-color: #f6f8fa;
-      color: #1f2328;
+    header {
+      background-color: var(--bg-header);
+      border-color: var(--border-subtle);
     }
-    html:not(.dark) header {
-      background-color: rgba(246, 248, 250, 0.92);
-      border-color: rgba(31, 35, 40, 0.12);
+    footer,
+    hr {
+      border-color: var(--border-subtle);
     }
-    html:not(.dark) header a,
-    html:not(.dark) h1,
-    html:not(.dark) h2,
-    html:not(.dark) h3,
-    html:not(.dark) strong {
-      color: #1f2328;
+    .surface-primary {
+      color: var(--text-primary);
     }
-    html:not(.dark) nav a {
-      color: #57606a;
+    .surface-muted {
+      color: var(--text-muted);
     }
-    html:not(.dark) article p {
-      color: #32383f;
+    .surface-chip {
+      background-color: var(--bg-chip);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
     }
-    html:not(.dark) code {
-      background-color: rgba(31, 35, 40, 0.06);
-      border-color: rgba(31, 35, 40, 0.15);
-      color: #1f2328;
+    .callout-amber {
+      background-color: var(--bg-callout-amber);
+      border-color: var(--border-callout-amber);
     }
-    html:not(.dark) hr {
-      border-color: rgba(31, 35, 40, 0.12);
+    .cta-box {
+      background-color: var(--bg-cta);
+      border-color: var(--border-cta);
+      color: var(--text-cta);
     }
-    html:not(.dark) footer {
-      border-color: rgba(31, 35, 40, 0.12);
-      color: #57606a;
+    html:not(.dark) .callout-amber .callout-title {
+      color: #b45309;
     }
-    html:not(.dark) #theme-toggle {
-      border-color: rgba(31, 35, 40, 0.15);
-      background-color: rgba(31, 35, 40, 0.05);
-      color: #1f2328;
+    html:not(.dark) .callout-amber .callout-text {
+      color: #1e293b;
+    }
+    html:not(.dark) .badge-published {
+      background-color: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
     }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b1116]/90 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b backdrop-blur">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="text-lg font-bold tracking-tight text-white">
-        Aaditya Paudel<span class="text-emerald-400">.</span>
+      <a href="index.html" class="text-lg font-bold tracking-tight surface-primary">
+        Aaditya Paudel<span class="text-emerald-500">.</span>
       </a>
-      <nav class="flex items-center gap-6 text-sm text-[#9aa5b1]">
-        <a href="index.html" class="hover:text-white transition-colors">Home</a>
-        <a href="index.html#about" class="hover:text-white transition-colors">About</a>
-        <a href="writing.html" class="text-sky-400 font-medium">Writing</a>
-        <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
+      <nav class="flex items-center gap-6 text-sm surface-muted">
+        <a href="index.html" class="hover:opacity-80 transition-opacity">Home</a>
+        <a href="index.html#about" class="hover:opacity-80 transition-opacity">About</a>
+        <a href="writing.html" class="text-sky-500 font-medium">Writing</a>
+        <a href="index.html#contact" class="hover:opacity-80 transition-opacity">Contact</a>
         <button
           id="theme-toggle"
           type="button"
           aria-label="Toggle theme"
-          class="w-9 h-9 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-amber-300 hover:bg-white/10 transition-colors"
+          class="w-9 h-9 rounded-lg border surface-chip flex items-center justify-center hover:opacity-85 transition-opacity"
         >
-          <svg data-sun-icon class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg data-sun-icon class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
           </svg>
-          <svg data-moon-icon class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg data-moon-icon class="w-4 h-4 hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -87,13 +114,13 @@
 
   <main class="max-w-4xl mx-auto px-6 py-12">
     <div class="mb-6">
-      <a href="writing.html" class="text-sm text-sky-400 hover:underline">
+      <a href="writing.html" class="text-sm text-sky-500 hover:underline">
         &larr; Back to Writing
       </a>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-[#9aa5b1] mb-4">
-      <span class="px-2.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
+    <div class="flex flex-wrap items-center gap-3 text-xs font-mono surface-muted mb-4">
+      <span class="badge-published px-2.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
         published
       </span>
       <span>&bull;</span>
@@ -102,11 +129,11 @@
       <span>FinTech &amp; Systems Analysis</span>
     </div>
 
-    <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
+    <h1 class="text-3xl sm:text-5xl font-bold surface-primary tracking-tight leading-tight mb-8">
       How do QR payments to merchants actually work?
     </h1>
 
-    <article class="space-y-6 leading-relaxed text-[16px] text-[#cfd8e3]">
+    <article class="space-y-6 leading-relaxed text-[16px]">
       <p>
         Before we begin decoding this complicated system, we must first understand what a QR code is.
         The QR in QR Code stands for 'Quick Response'. A QR code, or a quick-response code, is a
@@ -116,32 +143,32 @@
 
       <p>
         The QR codes that you see in local shops, restaurants, and inside supermarkets mainly consist
-        of the merchant's ID, their bank/wallet code, currency (e.g., <code class="font-mono text-sm bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-white">524</code> for NPR),
+        of the merchant's ID, their bank/wallet code, currency (e.g., <code class="font-mono text-sm border surface-chip px-1.5 py-0.5 rounded">524</code> for NPR),
         merchant name/city, and a CRC checksum, which is a tiny math check at the end so your camera
         doesn't misread a scratched code and send money to the wrong account. Among merchants, there
         are two types of QR codes: static and dynamic QR codes.
       </p>
 
       <p>
-        A <strong class="text-white">static QR code</strong>, like those you see in front of a local grocery shop
+        A <strong class="surface-primary">static QR code</strong>, like those you see in front of a local grocery shop
         or restaurant, only contains the merchant's information, not the price of commodities purchased.
         Hence, with a static QR, you have to type the amount yourself. On the other hand, a
-        <strong class="text-white">dynamic QR code</strong>, integrated with a POS (point of sale) app, bakes the
+        <strong class="surface-primary">dynamic QR code</strong>, integrated with a POS (point of sale) app, bakes the
         exact transaction amount and the unique order ID into the QR code, so the amount of the transaction
         is automatically entered and locked in the payment terminal. This prevents accidental or intentional
         wrong figures, and also allows the merchant to immediately mark the invoice as paid.
       </p>
 
-      <div class="my-8 rounded-lg border border-amber-500/30 bg-amber-950/20 px-5 py-4 font-mono">
-        <p class="text-xs uppercase tracking-wider text-amber-400 mb-1">
+      <div class="my-8 rounded-lg border callout-amber px-5 py-4 font-mono">
+        <p class="callout-title text-xs uppercase tracking-wider text-amber-400 mb-1">
           Transaction Flow Snapshot: Merchant QR
         </p>
-        <p class="text-sm text-[#e6edf3]">
+        <p class="callout-text text-sm surface-primary">
           Scan &amp; Confirm &rarr; Balance &amp; Limit Check &rarr; Payment Switch &rarr; Acquirer Validation &rarr; Batch Settlement
         </p>
       </div>
 
-      <h2 class="text-2xl font-bold text-white pt-4">
+      <h2 class="text-2xl font-bold surface-primary pt-4">
         How does a payment actually go through?
       </h2>
 
@@ -160,7 +187,7 @@
       <p>
         When you click confirm payment, your e-wallet or bank app will look and see if there are sufficient
         funds to complete the transaction and whether your daily transaction limit is reached. If all is set,
-        your app sends the request to the <strong class="text-white">payment switch</strong> (which is a
+        your app sends the request to the <strong class="surface-primary">payment switch</strong> (which is a
         payment-processing infrastructure), and it communicates an encrypted message to the bank stating
         <em>"User X wants to send Rs. 1,270 to Merchant Y."</em> Then, the merchant's bank will check the
         validity of the merchant's bank account, and whether it is active or not. If the account is valid and
@@ -169,7 +196,7 @@
 
       <p>
         Only after that confirmation comes back does a notification pop up on the merchant's device stating
-        <code class="font-mono text-sm bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-white">"Rs. 1,270 received in [payment switch]"</code>.
+        <code class="font-mono text-sm border surface-chip px-1.5 py-0.5 rounded">"Rs. 1,270 received in [payment switch]"</code>.
         Do not be fooled, the money has not been exchanged yet. That notification is just the final
         confirmation of the authorization. This unique reference ID is also the thing that prevents the app
         from accidentally double paying. Let's say your mobile data drops right as you hit Pay and your app
@@ -177,7 +204,7 @@
         <em>"Payment already processed.. Don't charge twice."</em>
       </p>
 
-      <h2 class="text-2xl font-bold text-white pt-4">
+      <h2 class="text-2xl font-bold surface-primary pt-4">
         Authorization vs. Settlement
       </h2>
 
@@ -197,7 +224,7 @@
         handling data exchange and ledger updates in the backend.
       </p>
 
-      <h2 class="text-2xl font-bold text-white pt-4">
+      <h2 class="text-2xl font-bold surface-primary pt-4">
         Trust, Fraud, and QR Swapping
       </h2>
 
@@ -206,23 +233,23 @@
         Yes, but not in the way people think. At a software level, sensitive account numbers and PINs are
         encrypted in transit and never actually shown to the merchant. It just shows your name and the paid
         amount. Money is also sent only to the QR code scanned. The main way fraud or theft happens is
-        through <strong class="text-white">QR swapping</strong>. This means that if a scammer swaps a
+        through <strong class="surface-primary">QR swapping</strong>. This means that if a scammer swaps a
         merchant's static QR with their own QR sticker, there is a risk of money theft by sending funds to
         the wrong account. Hence, reading the merchant name on the QR code stand as well as in the payment
         portal is what can save you from potential threat.
       </p>
 
-      <hr class="border-white/10 my-8" />
+      <hr class="border-t my-8" />
 
-      <p class="text-[#b8c4d0]">
+      <p class="surface-muted">
         As a +2 Management student in Kathmandu studying Computer Science, exploring how QR payment rails
         connect apps, switches, and bank ledgers made me look closer at how everyday financial
         infrastructure stays reliable under load.
       </p>
 
       <div class="pt-2">
-        <h3 class="text-sm font-semibold text-white mb-2">References &amp; Further Reading:</h3>
-        <ul class="list-disc list-inside space-y-1.5 text-sm text-sky-400">
+        <h3 class="text-sm font-semibold surface-primary mb-2">References &amp; Further Reading:</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-sky-500">
           <li>
             <a href="https://www.emvco.com/emv-technologies/qr-codes/" target="_blank" rel="noopener noreferrer" class="hover:underline">
               QR code standards and encoding: EMVCo QR Codes Specification Overview
@@ -266,14 +293,19 @@
         </ul>
       </div>
 
-      <div class="mt-10 rounded-lg border border-sky-500/20 bg-sky-950/20 px-6 py-4 text-center text-sm text-[#cfd8e3]">
+      <div class="mt-10 rounded-lg border cta-box px-6 py-4 text-center text-sm">
         Like this written piece? You can support it further by leaving an impression on
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">LinkedIn</a>.
+        <a
+          href="https://www.linkedin.com/pulse/how-do-qr-payments-merchants-actually-work-aaditya-paudel-upfhc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sky-500 font-medium hover:underline"
+        >LinkedIn</a>.
       </div>
     </article>
   </main>
 
-  <footer class="border-t border-white/10 mt-16 py-8 text-center text-xs text-[#8b949e]">
+  <footer class="border-t mt-16 py-8 text-center text-xs surface-muted">
     &copy; 2026 Aaditya Paudel.
   </footer>
 
@@ -289,7 +321,6 @@
       moonIcon.classList.toggle('hidden', isDark);
     }
 
-    // Load saved preference (defaults to dark mode)
     if (localStorage.getItem('theme') === 'light') {
       htmlEl.classList.remove('dark');
     } else {
