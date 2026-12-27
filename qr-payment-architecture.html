@@ -9,41 +9,47 @@
     :root {
       color-scheme: dark;
     }
+    html:not(.dark) {
+      color-scheme: light;
+    }
     body {
       background-color: #0b1116;
       color: #d6dde6;
     }
-    html.light body {
+    html:not(.dark) body {
       background-color: #f6f8fa;
       color: #1f2328;
     }
-    html.light header {
+    html:not(.dark) header {
       background-color: rgba(246, 248, 250, 0.92);
       border-color: rgba(31, 35, 40, 0.12);
     }
-    html.light header a,
-    html.light h1,
-    html.light h2,
-    html.light h3,
-    html.light strong {
+    html:not(.dark) header a,
+    html:not(.dark) h1,
+    html:not(.dark) h2,
+    html:not(.dark) h3,
+    html:not(.dark) strong {
       color: #1f2328;
     }
-    html.light nav a {
+    html:not(.dark) nav a {
       color: #57606a;
     }
-    html.light article p {
+    html:not(.dark) article p {
       color: #32383f;
     }
-    html.light code {
+    html:not(.dark) code {
       background-color: rgba(31, 35, 40, 0.06);
       border-color: rgba(31, 35, 40, 0.15);
       color: #1f2328;
     }
-    html.light footer {
+    html:not(.dark) hr {
+      border-color: rgba(31, 35, 40, 0.12);
+    }
+    html:not(.dark) footer {
       border-color: rgba(31, 35, 40, 0.12);
       color: #57606a;
     }
-    html.light [data-theme-toggle] {
+    html:not(.dark) #theme-toggle {
       border-color: rgba(31, 35, 40, 0.15);
       background-color: rgba(31, 35, 40, 0.05);
       color: #1f2328;
@@ -51,7 +57,6 @@
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
-  <!-- Sticky Site Header -->
   <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b1116]/90 backdrop-blur">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="text-lg font-bold tracking-tight text-white">
@@ -63,8 +68,8 @@
         <a href="writing.html" class="text-sky-400 font-medium">Writing</a>
         <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
         <button
+          id="theme-toggle"
           type="button"
-          data-theme-toggle
           aria-label="Toggle theme"
           class="w-9 h-9 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-amber-300 hover:bg-white/10 transition-colors"
         >
@@ -81,14 +86,12 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-6 py-12">
-    <!-- Breadcrumb -->
     <div class="mb-6">
       <a href="writing.html" class="text-sm text-sky-400 hover:underline">
         &larr; Back to Writing
       </a>
     </div>
 
-    <!-- Meta Row -->
     <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-[#9aa5b1] mb-4">
       <span class="px-2.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
         published
@@ -99,12 +102,10 @@
       <span>FinTech &amp; Systems Analysis</span>
     </div>
 
-    <!-- Title -->
     <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
       How do QR payments to merchants actually work?
     </h1>
 
-    <!-- Article Body -->
     <article class="space-y-6 leading-relaxed text-[16px] text-[#cfd8e3]">
       <p>
         Before we begin decoding this complicated system, we must first understand what a QR code is.
@@ -131,7 +132,6 @@
         wrong figures, and also allows the merchant to immediately mark the invoice as paid.
       </p>
 
-      <!-- Amber Callout Matching Case Study Box -->
       <div class="my-8 rounded-lg border border-amber-500/30 bg-amber-950/20 px-5 py-4 font-mono">
         <p class="text-xs uppercase tracking-wider text-amber-400 mb-1">
           Transaction Flow Snapshot: Merchant QR
@@ -220,7 +220,6 @@
         infrastructure stays reliable under load.
       </p>
 
-      <!-- References & Further Reading (Flat List Style) -->
       <div class="pt-2">
         <h3 class="text-sm font-semibold text-white mb-2">References &amp; Further Reading:</h3>
         <ul class="list-disc list-inside space-y-1.5 text-sm text-sky-400">
@@ -267,7 +266,6 @@
         </ul>
       </div>
 
-      <!-- LinkedIn CTA Box -->
       <div class="mt-10 rounded-lg border border-sky-500/20 bg-sky-950/20 px-6 py-4 text-center text-sm text-[#cfd8e3]">
         Like this written piece? You can support it further by leaving an impression on
         <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">LinkedIn</a>.
@@ -275,38 +273,39 @@
     </article>
   </main>
 
-  <!-- Centered Footer -->
   <footer class="border-t border-white/10 mt-16 py-8 text-center text-xs text-[#8b949e]">
     &copy; 2026 Aaditya Paudel.
   </footer>
 
   <script>
-    (function () {
-      const root = document.documentElement;
-      const btn = document.querySelector('[data-theme-toggle]');
-      const sun = document.querySelector('[data-sun-icon]');
-      const moon = document.querySelector('[data-moon-icon]');
-      const storageKey = 'theme';
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = themeToggleBtn.querySelector('[data-sun-icon]');
+    const moonIcon = themeToggleBtn.querySelector('[data-moon-icon]');
 
-      function applyTheme(mode) {
-        const isLight = mode === 'light';
-        root.classList.toggle('light', isLight);
-        root.classList.toggle('dark', !isLight);
-        if (sun && moon) {
-          sun.classList.toggle('hidden', isLight);
-          moon.classList.toggle('hidden', !isLight);
-        }
+    function syncThemeIcon() {
+      const isDark = htmlEl.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    // Load saved preference (defaults to dark mode)
+    if (localStorage.getItem('theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    } else {
+      htmlEl.classList.add('dark');
+    }
+    syncThemeIcon();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      if (htmlEl.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
       }
-
-      const saved = localStorage.getItem(storageKey);
-      applyTheme(saved === 'light' ? 'light' : 'dark');
-
-      btn?.addEventListener('click', () => {
-        const next = root.classList.contains('light') ? 'dark' : 'light';
-        localStorage.setItem(storageKey, next);
-        applyTheme(next);
-      });
-    })();
+      syncThemeIcon();
+    });
   </script>
 </body>
 </html>
